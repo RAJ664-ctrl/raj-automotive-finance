@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJ Automotive Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>RAJ<span>FINANCE</span></h2>
+                <p>AUTOMOTIVE FINANCING</p>
+            </div>
+        </div>
+
+        <div class="nav-label">CAR LOAN CALCULATOR</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">SMARTER FINANCING STARTS HERE</p>
+            <h1>Plan your next car<br>with <span>confidence.</span></h1>
+            <p class="hero-description">
+                Calculate your estimated monthly car instalments
+                and understand your financing costs.
+            </p>
+        </section>
+
+        <section class="calculator">
+
+            <div class="calculator-heading">
+                <div>
+                    <p class="section-label">FINANCING DETAILS</p>
+                    <h2>Loan Calculator</h2>
+                </div>
+                <span class="status">● READY TO CALCULATE</span>
+            </div>
+
+            <form id="loanForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="carPrice">Car Price (RM)</label>
+                        <input type="number" id="carPrice"
+                            placeholder="e.g. 100000"
+                            min="0.01" step="0.01" required>
+                        <small>Enter the vehicle purchase price.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="downPayment">Down Payment (RM)</label>
+                        <input type="number" id="downPayment"
+                            placeholder="e.g. 20000"
+                            min="0" step="0.01" required>
+                        <small>Enter your initial deposit.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Annual Interest Rate (%)</label>
+                        <input type="number" id="interestRate"
+                            placeholder="e.g. 3.0"
+                            min="0" max="100" step="0.01" required>
+                        <small>Enter the annual flat interest rate.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanPeriod">Loan Period (Years)</label>
+                        <select id="loanPeriod" required>
+                            <option value="">Select loan period</option>
+                            <option value="1">1 Year</option>
+                            <option value="2">2 Years</option>
+                            <option value="3">3 Years</option>
+                            <option value="4">4 Years</option>
+                            <option value="5">5 Years</option>
+                            <option value="6">6 Years</option>
+                            <option value="7">7 Years</option>
+                            <option value="8">8 Years</option>
+                            <option value="9">9 Years</option>
+                        </select>
+                        <small>Choose your repayment duration.</small>
+                    </div>
+
+                </div>
+
+                <div id="errorMessage" class="error-message" role="alert"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="calculate-btn">
+                        Calculate My Loan →
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+
+            <section id="results" class="results" hidden>
+
+                <div class="results-heading">
+                    <p class="section-label">YOUR FINANCING SUMMARY</p>
+                    <h2>Loan Results</h2>
+                </div>
+
+                <div class="monthly-card">
+                    <p>ESTIMATED MONTHLY INSTALMENT</p>
+                    <h3 id="monthlyPayment">RM 0.00</h3>
+                    <span>Based on your selected loan details</span>
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+                        <span>Car Price</span>
+                        <strong id="resultCarPrice">RM 0.00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Down Payment</span>
+                        <strong id="resultDownPayment">RM 0.00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Loan Amount</span>
+                        <strong id="resultLoanAmount">RM 0.00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Total Interest</span>
+                        <strong id="resultInterest">RM 0.00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Total Repayment</span>
+                        <strong id="resultTotal">RM 0.00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Loan Duration</span>
+                        <strong id="resultDuration">0 Years</strong>
+                    </div>
+
+                </div>
+
+                <div class="breakdown">
+                    <h3>Repayment Breakdown</h3>
+                    <div class="breakdown-bar">
+                        <div id="principalBar"></div>
+                        <div id="interestBar"></div>
+                    </div>
+                    <div class="breakdown-legend">
+                        <span>● Loan Principal</span>
+                        <span>● Interest</span>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer>
+            <p>© 2026 RAJ Automotive Finance. Educational calculator project.</p>
+            <p>All calculations are estimates and not official loan quotations.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
